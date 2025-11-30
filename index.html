@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Result | R.A.M.S</title>
+<style>
+    body {
+        background: #0d1117;
+        color: white;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .box {
+        background: #161b22;
+        padding: 30px;
+        width: 350px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.05);
+    }
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: none;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        font-size: 16px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #238636;
+        border: none;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+    }
+    #resultBox {
+        margin-top: 20px;
+        padding: 20px;
+        background: #21262d;
+        border-radius: 8px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Check Your Result</h2>
+
+    <input id="admno" placeholder="Enter Admission Number">
+
+    <button onclick="checkResult()">Get Result</button>
+
+    <div id="resultBox"></div>
+</div>
+
+<script>
+    const database = {
+        "101": { name: "Rahul Kumar", class: "7A", marks: 89 },
+        "102": { name: "Anjali Kumari", class: "7B", marks: 92 },
+        "103": { name: "Ravi Raj", class: "6A", marks: 76 }
+    };
+
+    function checkResult() {
+        let adm = document.getElementById("admno").value.trim();
+        let box = document.getElementById("resultBox");
+
+        if(database[adm]) {
+            let data = database[adm];
+            box.style.display = "block";
+            box.innerHTML = `
+                <h3>Result Found</h3>
+                <p><b>Name:</b> ${data.name}</p>
+                <p><b>Class:</b> ${data.class}</p>
+                <p><b>Total Marks:</b> ${data.marks}%</p>
+            `;
+        } else {
+            box.style.display = "block";
+            box.innerHTML = "<p style='color:red;'>Invalid Admission Number</p>";
+        }
+    }
+</script>
+
+</body>
+</html>
